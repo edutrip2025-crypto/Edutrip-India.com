@@ -48,12 +48,6 @@
     conditional('medical-wrap', form.elements.medical_declaration.value === 'Yes');
     document.querySelector('#medical-private').hidden = form.elements.medical_declaration.value !== 'Discuss privately';
   });
-  const foods = [...form.querySelectorAll('[name=food_restrictions]')];
-  foods.forEach(input => input.addEventListener('change', () => {
-    if (input.checked) foods.forEach(other => { if (other !== input && (input.value === 'None' || other.value === 'None')) other.checked = false; });
-    conditional('food-other-wrap', document.querySelector('#food-other').checked);
-    foods[0].setCustomValidity('');
-  }));
   let previewUrl;
   const photo = document.querySelector('#photo');
   photo.addEventListener('change', () => {
@@ -87,7 +81,6 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submitting) return;
-    foods[0].setCustomValidity(foods.some(input => input.checked) ? '' : 'Select food restrictions or None.');
     if (!form.reportValidity()) return;
     submitting = true; button.disabled = true; status.className = ''; status.textContent = 'Submitting your registration…';
     try {

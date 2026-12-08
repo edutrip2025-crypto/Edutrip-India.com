@@ -1,6 +1,5 @@
-const DISTRICTS = ['Wanaparthy','Vikarabad','Nagarkurnool','Narayanpet','Kamareddy','Nizamabad'];
+const DISTRICTS = ['Vikarabad','Jogulamba Gadwal'];
 const ROLES = ['Headmaster / Headmistress','Principal','School Complex Headmaster','DEO / Department Official','Accompanying Visitor','Other'];
-const FOOD = ['None','Onion','Garlic','Mushroom','Curd','Milk / dairy','Nuts / peanuts','Eggs','Wheat / gluten','Seafood','Soy','Other'];
 const ORIGINS = ['https://www.edutripindia.com','https://edutripindia.com','https://www.registrationpmshri.edutripindia.com','http://localhost:304','http://127.0.0.1:304'];
 const BUCKET = 'chennai-passport-photos-2026';
 const AADHAAR_BUCKET = 'chennai-masked-aadhaar-2026';
@@ -39,12 +38,9 @@ export function validateFields(form, today = new Date().toISOString().slice(0,10
   text('institution',200,true);
   // Legacy columns remain nullable for existing records; the form no longer collects these fields.
   record.udise = null; record.mandal = null;
-  choice('meal',['Veg','Non Veg']); choice('beverage',['Tea','Coffee','Neither']);
-  const foods = form.getAll('food_restrictions');
-  if (!foods.length || foods.length > FOOD.length || foods.some(f => !FOOD.includes(f)) || new Set(foods).size !== foods.length || (foods.includes('None') && foods.length > 1)) throw new InputError('Select food restrictions or None.');
-  record.food_restrictions = foods;
-  if (foods.includes('Other')) text('food_other',500,true); else record.food_other = null;
-  text('food_notes',1000);
+  // Food preferences are no longer collected; do not infer preferences or absence of allergies.
+  record.meal = null; record.beverage = null; record.food_restrictions = null;
+  record.food_other = null; record.food_notes = null;
   const medical = choice('medical_declaration',['None','Yes','Discuss privately']);
   if (medical === 'Yes') text('medical_details',1500,true); else record.medical_details = null;
   text('accessibility',1000); text('emergency_name',150,true); text('emergency_relationship',80,true);
@@ -160,7 +156,7 @@ export function createHandler({url, serviceKey, fetcher = fetch, logger = consol
       const aadhaarUpload = await api(`/storage/v1/object/${AADHAAR_BUCKET}/${uploadedAadhaarPath}`,{method:'POST',headers:{'Content-Type':aadhaar.type,'x-upsert':'true'},body:aadhaarBytes});
       if (!aadhaarUpload.ok) throw new Error('Aadhaar upload failed');
       record.aadhaar_path = uploadedAadhaarPath;
-      record.consent_version = 'pmshri-2026-v5';
+      record.consent_version = 'pmshri-2026-v6';
       record.programme = 'PM SHRI Exposure Visit 2026';
       stage = 'DATABASE_SAVE'; insertAttempted = true;
       // Do not blindly retry an insert: a lost response may follow a committed write.

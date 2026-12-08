@@ -27,9 +27,8 @@ test('JavaScript load failure leaves submit disabled and cannot send form fields
 
 function fixture() {
   const form = new FormData();
-  const data = {request_id:'10000000-0000-4000-8000-000000000001',full_name:'QA Test Participant',date_of_birth:'1980-02-29',gender:'Female',mobile:'9000000000',district:'Wanaparthy',role:'Principal',institution:'QA Test School',udise:'36000000000',meal:'Veg',beverage:'Tea',medical_declaration:'None',emergency_name:'QA Test Contact',emergency_relationship:'Family',emergency_phone:'9000000001',aadhaar_confirmation:'on',consent:'on'};
+  const data = {request_id:'10000000-0000-4000-8000-000000000001',full_name:'QA Test Participant',date_of_birth:'1980-02-29',gender:'Female',mobile:'9000000000',district:'Vikarabad',role:'Principal',institution:'QA Test School',udise:'36000000000',medical_declaration:'None',emergency_name:'QA Test Contact',emergency_relationship:'Family',emergency_phone:'9000000001',aadhaar_confirmation:'on',consent:'on'};
   for (const [key,value] of Object.entries(data)) form.set(key,value);
-  form.append('food_restrictions','None');
   // Tiny synthetic PNG; no participant data or real portrait.
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j8WQAAAAASUVORK5CYII=','base64');
   form.set('photo',new Blob([png],{type:'image/png'}),'qa.png');
@@ -38,7 +37,7 @@ function fixture() {
 }
 const request = form => new Request('https://example.test/register',{method:'POST',headers:{Origin:'https://www.edutripindia.com'},body:form});
 test('school leaders and visitors register without UDISE or mandal',()=>{
-  const form=fixture(); assert.equal(validateFields(form).district,'Wanaparthy');
+  const form=fixture(); assert.equal(validateFields(form).district,'Vikarabad');
   form.delete('udise');assert.equal(validateFields(form).udise,null);
   form.set('role','Accompanying Visitor');assert.equal(validateFields(form).mandal,null);
 });
@@ -54,12 +53,24 @@ test('a different WhatsApp number is collected only when requested and validated
   form.set('whatsapp_phone','9000000002'); assert.equal(validateFields(form).whatsapp_phone,'9000000002');
   form.delete('whatsapp_phone'); assert.throws(()=>validateFields(form));
 });
-test('food None is exclusive and conditional declarations require details',()=>{
-  const form=fixture();form.append('food_restrictions','Other');assert.throws(()=>validateFields(form));
-  form.delete('food_restrictions');form.append('food_restrictions','Other');assert.throws(()=>validateFields(form));
-  form.set('food_other','Sesame');form.set('medical_declaration','Yes');assert.throws(()=>validateFields(form));
-  form.set('medical_details','QA instructions');assert.equal(validateFields(form).food_other,'Sesame');
+test('food fields are not collected and medical declarations still require details',()=>{
+  const form=fixture();
+  for (const key of ['meal','beverage','food_restrictions','food_other','food_notes']) assert.equal(validateFields(form)[key],null);
+  form.set('meal','Veg');form.set('food_restrictions','None');
+  assert.equal(validateFields(form).meal,null);assert.equal(validateFields(form).food_restrictions,null);
+  form.set('medical_declaration','Yes');assert.throws(()=>validateFields(form));
+  form.set('medical_details','QA instructions');assert.equal(validateFields(form).medical_details,'QA instructions');
 });
+
+test('form offers only the two current districts, four sections and all trip notes',()=>{
+  const html=readFileSync(new URL('../chennai-registration.html',import.meta.url),'utf8');
+  const district=html.match(/<select name="district"[^>]*>(.*?)<\/select>/s)[1];
+  assert.deepEqual([...district.matchAll(/<option>(.*?)<\/option>/g)].map(m=>m[1]),['Vikarabad','Jogulamba Gadwal']);
+  assert.doesNotMatch(html,/name="(?:meal|beverage|food_restrictions|food_other|food_notes)"/);
+  assert.deepEqual([...html.matchAll(/<legend><span>(.*?)<\/span>/g)].map(m=>m[1]),['01','02','03','04']);
+  assert.match(html,/one hour earlier or later/);assert.match(html,/traffic and other circumstances/);assert.match(html,/menus of meals served at the institutions/);
+});
+
 test('spoofed and oversized photo files are rejected',()=>{
   assert.throws(()=>validatePhoto({type:'image/png',size:30},new Uint8Array(30)));
   assert.throws(()=>validatePhoto({type:'image/png',size:2097153},new Uint8Array(30)));
@@ -71,7 +82,7 @@ test('stores photo then record without publishing an itinerary',async()=>{
   const response=await handler(request(fixture()));assert.equal(response.status,201);
   const result=await response.json();assert.equal(result.reference,'REGCHN0001');assert.equal(result.itinerary_url,undefined);assert.equal(calls.length,4);
   assert.ok(!calls.some(call=>call.url.includes('/object/sign/')));
-  const stored=JSON.parse(calls.find(call=>call.url.endsWith('/rest/v1/chennai_registrations_2026')).options.body);assert.match(stored.photo_path,/\.png$/);assert.match(stored.aadhaar_path,/QA_Test_Participant_Aadhaar_Masked\.pdf$/);assert.equal(stored.consent_version,'pmshri-2026-v5');assert.equal(stored.photo,undefined);
+  const stored=JSON.parse(calls.find(call=>call.url.endsWith('/rest/v1/chennai_registrations_2026')).options.body);assert.match(stored.photo_path,/\.png$/);assert.match(stored.aadhaar_path,/QA_Test_Participant_Aadhaar_Masked\.pdf$/);assert.equal(stored.consent_version,'pmshri-2026-v6');assert.equal(stored.photo,undefined);
 });
 test('retry returns original reference without another upload',async()=>{
   let count=0;const handler=createHandler({url:'https://db.test',serviceKey:'test',fetcher:async url=>{count++;return url.includes('?id=')?Response.json([{registration_reference:'REGCHN0001'}]):Response.json({signedURL:'/object/sign/chennai-itineraries-2026/file.pdf?token=test'});}});
@@ -93,8 +104,8 @@ test('disallowed origin and oversized payload stop before storage',async()=>{
 });
 
 test('photo filenames use participant names safely and preserve format',()=>{assert.equal(photoFilename('Raghavendra Prasad','jpg'),'Raghavendra_Photo.jpg');assert.equal(photoFilename('../ Unsafe','png'),'Participant_Photo.png');});
-test('only the six current districts are accepted',()=>{
-  for(const district of ['Wanaparthy','Vikarabad','Nagarkurnool','Narayanpet','Kamareddy','Nizamabad']) {
+test('only the two current districts are accepted',()=>{
+  for(const district of ['Vikarabad','Jogulamba Gadwal']) {
     const form=fixture();form.set('district',district);assert.equal(validateFields(form).district,district);
   }
   for(const district of ['Hyderabad','Sangareddy','Mahbubnagar','Medchal–Malkajgiri']) {
