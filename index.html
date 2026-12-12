@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#0ea5e9">
 
   <!-- Primary Meta Tags -->
-  <title>Edutrip — Experiential Learning | Curriculum-Aligned Educational Trips | Hyderabad</title>
-  <meta name="title" content="Edutrip — Experiential Learning | Curriculum-Aligned Educational Trips | Hyderabad">
+  <title>School Educational Trips &amp; District Exposure Visits | Edutrip India</title>
+  <meta name="title" content="School Educational Trips &amp; District Exposure Visits | Edutrip India">
   <meta name="description"
-    content="Edutrip offers curriculum-aligned educational trips, SimpLearn expert sessions, SporTeen sports events, and Smarti assessments. Transform classrooms into real-world adventures with experiential learning experiences in Hyderabad, India.">
+    content="Explore Edutrip India school educational trips and completed district exposure visits. View real trip photographs and enquire about a similar educational tour.">
   <meta name="keywords"
     content="educational trips, experiential learning, curriculum-aligned trips, student travel, SimpLearn, SporTeen, Smarti assessments, educational tours, Hyderabad, India, school trips, field trips, educational experiences">
   <meta name="author" content="Edutrip India">
@@ -23,9 +23,9 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.edutripindia.com/">
-  <meta property="og:title" content="Edutrip — Experiential Learning | Curriculum-Aligned Educational Trips">
+  <meta property="og:title" content="School Educational Trips &amp; District Exposure Visits | Edutrip India">
   <meta property="og:description"
-    content="Transform classrooms into real-world adventures with curriculum-aligned educational trips, expert-led SimpLearn sessions, and immersive learning experiences in Hyderabad, India.">
+    content="Explore Edutrip India school educational trips and completed district exposure visits. View real trip photographs and enquire about a similar educational tour.">
   <meta property="og:image" content="https://www.edutripindia.com/edutrip-logo.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,9 +35,9 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.edutripindia.com/">
-  <meta name="twitter:title" content="Edutrip — Experiential Learning | Curriculum-Aligned Educational Trips">
+  <meta name="twitter:title" content="School Educational Trips &amp; District Exposure Visits | Edutrip India">
   <meta name="twitter:description"
-    content="Transform classrooms into real-world adventures with curriculum-aligned educational trips, expert-led SimpLearn sessions, and immersive learning experiences.">
+    content="Explore Edutrip India school educational trips and completed district exposure visits. View real trip photographs and enquire about a similar educational tour.">
   <meta name="twitter:image" content="https://www.edutripindia.com/edutrip-logo.png">
   <meta name="twitter:creator" content="@edutripindia">
   <meta name="twitter:site" content="@edutripindia">
@@ -104,6 +104,8 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="src/styles/minimal.css?v=20261016-1">
+  <link rel="stylesheet" href="src/styles/recent-trips.css?v=20261212-2">
+  <script src="src/scripts/recent-trips.js?v=20261212-1" defer></script>
   <style>
     .success-modal {
       visibility: hidden;
@@ -300,6 +302,7 @@
         </li>
         <li><a href="#testimonials" class="nav-dot" data-page="testimonials" title="Testimonials"><i
               class="fa-solid fa-comments"></i></a></li>
+        <li><a href="#recent-trips" class="nav-dot" data-page="recent-trips" title="Trips & Exposure Visits" aria-label="Trips & Exposure Visits"><i class="fa-solid fa-camera" aria-hidden="true"></i></a></li>
         <li><a href="#plans" class="nav-dot" data-page="plans" title="Plans"><i class="fa-solid fa-tags"></i></a></li>
         <li><a href="#founders" class="nav-dot" data-page="founders" title="Founders"><i
               class="fa-solid fa-user-group"></i></a></li>
@@ -629,87 +632,126 @@
         </div>
       </section>
 
-      <!-- Page 4: Trip Gallery -->
-      <section id="trip-gallery" class="page" data-theme="coral">
+<!-- BEGIN RECENT EDUCATIONAL TRIPS (generated; see docs/RECENT_TRIPS.md) -->
+      <section id="recent-trips" class="page" data-theme="mist" aria-labelledby="recent-trips-heading">
+        <span id="trip-gallery" aria-hidden="true"></span>
         <div class="page-content">
-          <div class="section-header">
-            <h2>Educational Trip Gallery</h2>
-            <p>Moments from real journeys where curiosity turns into learning</p>
+          <div class="recent-trips-intro">
+            <div>
+              <p class="recent-trips-eyebrow">From our journeys</p>
+              <h2 id="recent-trips-heading">Educational Trips &amp; Exposure Visits</h2>
+              <p class="recent-trips-lead">Edutrip India brings educational experiences to everyone across India, including students, teachers, principals and lifelong learners. From educational trips and exposure visits to educational content delivery and logistics, we help plan and coordinate learning journeys nationwide. Explore photographs from our completed trips and institutional visits.</p>
+            </div>
+            <button type="button" class="recent-trips-photo recent-trips-cover"
+      data-recent-photo data-full="assets/recent-trips/periyar-group-1600.webp" aria-label="View photo: Delegates gathered outside Periyar Science and Technology Centre.">
+      <img src="assets/recent-trips/periyar-group-960.webp"
+        srcset="assets/recent-trips/periyar-group-480.webp 480w, assets/recent-trips/periyar-group-960.webp 960w, assets/recent-trips/periyar-group-1600.webp 1600w"
+        sizes="(max-width: 900px) 90vw, 45vw"
+        width="960" height="640" loading="lazy" decoding="async"
+        alt="Delegates gathered outside Periyar Science and Technology Centre.">
+      <span>A moment from the journeys</span>
+    </button>
           </div>
-
-          <div class="trip-gallery-shell fade-in-up">
-            <div class="trip-carousel-shell">
-              <button class="trip-carousel-nav prev" type="button" aria-label="Previous trip photo">
-                <i class="fa-solid fa-chevron-left"></i>
-              </button>
-
-              <div class="trip-carousel-viewport">
-                <div class="trip-carousel-track" id="trip-carousel-track">
-                  <button class="trip-card gallery-item" type="button"
-                data-src="assets/trip_photo3.JPG"
-                data-title="Fun in the Trip"
-                data-caption="Students enjoying memorable moments during the educational trip.">
-                    <img src="assets/trip_photo3.JPG" alt="Students during educational trip" loading="lazy">
-                    <span class="trip-overlay">
-                      <strong>Fun in the Trip</strong>
-                    </span>
-                  </button>
-
-                  <button class="trip-card gallery-item" type="button"
-                data-src="assets/trip_photo1.JPG"
-                data-title="Immersive Campus Visit"
-                data-caption="A close-up look at applied learning in action.">
-                    <img src="assets/trip_photo1.JPG" alt="Educational trip activity" loading="lazy">
-                    <span class="trip-overlay">
-                      <strong>Immersive Campus Visit</strong>
-                    </span>
-                  </button>
-
-                  <button class="trip-card gallery-item" type="button"
-                data-src="assets/trip_photo2.JPG"
-                data-title="Peer Collaboration Moments"
-                data-caption="Team learning, discussion, and on-ground discovery.">
-                    <img src="assets/trip_photo2.JPG" alt="Students collaborating during a trip" loading="lazy">
-                    <span class="trip-overlay">
-                      <strong>Peer Collaboration Moments</strong>
-                    </span>
-                  </button>
-
-                  <button class="trip-card gallery-item" type="button"
-                data-src="assets/trip_photo.JPG"
-                data-title="On-Ground Discovery Trail"
-                data-caption="Exploration-based learning that connects concepts to lived environments.">
-                    <img src="assets/trip_photo.JPG" alt="Students on educational discovery trail" loading="lazy">
-                    <span class="trip-overlay">
-                      <strong>On-Ground Discovery Trail</strong>
-                    </span>
-                  </button>
-                </div>
-              </div>
-
-              <button class="trip-carousel-nav next" type="button" aria-label="Next trip photo">
-                <i class="fa-solid fa-chevron-right"></i>
-              </button>
-            </div>
-            <div class="trip-carousel-dots" id="trip-carousel-dots" aria-label="Trip photo slides"></div>
-
-            <div class="trip-gallery-stats">
-              <div class="trip-stat">
-                <span class="trip-stat-value">100%</span>
-                <span class="trip-stat-label">Experiential Learning</span>
-              </div>
-              <div class="trip-stat">
-                <span class="trip-stat-value">Curriculum</span>
-                <span class="trip-stat-label">Mapped Journeys</span>
-              </div>
-              <div class="trip-stat">
-                <span class="trip-stat-value">Real World</span>
-                <span class="trip-stat-label">Skill Exposure</span>
-              </div>
-            </div>
+          <div class="recent-trips-facts">
+            <div><h3>Exposure visit districts</h3><ul class="recent-trips-tags"><li>Medchal–Malkajgiri</li><li>Sangareddy</li><li>Hyderabad</li><li>Mahbubnagar</li><li>Nagarkurnool</li><li>Narayanpet</li></ul></div>
+            <div><h3>Institutions visited across the exposure trips</h3><ul class="recent-trips-tags"><li>IIT Madras</li><li>IISc Bengaluru</li><li>RIE Mysuru</li><li>Periyar Science Centre</li></ul></div>
+          </div>
+          <p class="recent-trips-note">The districts and institutions above summarise separate exposure visits. Institutions varied by trip; the school photographs are presented separately from this district summary.</p>
+          <div class="recent-trips-gallery-heading">
+            <h3 id="recent-trips-gallery-heading">School trips &amp; exposure visits</h3>
+            <p>Select a photograph to explore</p>
+          </div>
+          <div class="recent-trips-gallery" role="group" aria-labelledby="recent-trips-gallery-heading">
+            <button type="button" class="recent-trips-photo"
+      data-recent-photo data-full="assets/recent-trips/lecture-room-1600.webp" aria-label="View photo: Delegates seated facing a speaker and presentation screens in a lecture room.">
+      <img src="assets/recent-trips/lecture-room-960.webp"
+        srcset="assets/recent-trips/lecture-room-480.webp 480w, assets/recent-trips/lecture-room-960.webp 960w, assets/recent-trips/lecture-room-1600.webp 1600w"
+        sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, 28vw"
+        width="960" height="640" loading="lazy" decoding="async"
+        alt="Delegates seated facing a speaker and presentation screens in a lecture room.">
+      <span>Inside the lecture room</span>
+    </button><button type="button" class="recent-trips-photo"
+      data-recent-photo data-full="assets/recent-trips/laboratory-1600.webp" aria-label="View photo: Delegates standing beside laboratory equipment in an indoor facility.">
+      <img src="assets/recent-trips/laboratory-960.webp"
+        srcset="assets/recent-trips/laboratory-480.webp 480w, assets/recent-trips/laboratory-960.webp 960w, assets/recent-trips/laboratory-1600.webp 1280w"
+        sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, 28vw"
+        width="960" height="432" loading="lazy" decoding="async"
+        alt="Delegates standing beside laboratory equipment in an indoor facility.">
+      <span>A look inside the laboratory</span>
+    </button><button type="button" class="recent-trips-photo"
+      data-recent-photo data-full="assets/recent-trips/science-centre-1600.webp" aria-label="View photo: Delegates gathered beside a science centre sign on the IISc Bangalore visit.">
+      <img src="assets/recent-trips/science-centre-960.webp"
+        srcset="assets/recent-trips/science-centre-480.webp 480w, assets/recent-trips/science-centre-960.webp 960w, assets/recent-trips/science-centre-1600.webp 1600w"
+        sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, 28vw"
+        width="960" height="540" loading="lazy" decoding="async"
+        alt="Delegates gathered beside a science centre sign on the IISc Bangalore visit.">
+      <span>IISc Bangalore</span>
+    </button><button type="button" class="recent-trips-photo"
+      data-recent-photo data-full="assets/recent-trips/campus-group-1600.webp" aria-label="View photo: Delegates gathered outside a campus laboratory building beneath trees.">
+      <img src="assets/recent-trips/campus-group-960.webp"
+        srcset="assets/recent-trips/campus-group-480.webp 480w, assets/recent-trips/campus-group-960.webp 960w, assets/recent-trips/campus-group-1600.webp 1600w"
+        sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, 28vw"
+        width="960" height="432" loading="lazy" decoding="async"
+        alt="Delegates gathered outside a campus laboratory building beneath trees.">
+      <span>Moments on campus</span>
+    </button><button type="button" class="recent-trips-photo"
+      data-recent-photo data-full="assets/recent-trips/rie-mysuru-1600.webp" aria-label="View photo: Delegates standing beneath the Regional Institute of Education, NCERT, Mysuru entrance sign.">
+      <img src="assets/recent-trips/rie-mysuru-960.webp"
+        srcset="assets/recent-trips/rie-mysuru-480.webp 480w, assets/recent-trips/rie-mysuru-960.webp 960w, assets/recent-trips/rie-mysuru-1600.webp 1280w"
+        sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, 28vw"
+        width="960" height="720" loading="lazy" decoding="async"
+        alt="Delegates standing beneath the Regional Institute of Education, NCERT, Mysuru entrance sign.">
+      <span>At RIE Mysuru</span>
+    </button><button type="button" class="recent-trips-photo"
+      data-recent-photo data-full="assets/recent-trips/taraka-kendra-1600.webp" aria-label="View photo: Delegates gathered outside the entrance marked Taraka Kendra.">
+      <img src="assets/recent-trips/taraka-kendra-960.webp"
+        srcset="assets/recent-trips/taraka-kendra-480.webp 480w, assets/recent-trips/taraka-kendra-960.webp 959w, assets/recent-trips/taraka-kendra-1600.webp 1600w"
+        sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, 28vw"
+        width="959" height="430" loading="lazy" decoding="async"
+        alt="Delegates gathered outside the entrance marked Taraka Kendra.">
+      <span>A group photograph from the visit</span>
+    </button><button type="button" class="recent-trips-photo"
+      data-recent-photo data-full="assets/recent-trips/school-outdoors-1600.webp" aria-label="View photo: School students gathered outdoors around an adult.">
+      <img src="assets/recent-trips/school-outdoors-960.webp"
+        srcset="assets/recent-trips/school-outdoors-480.webp 480w, assets/recent-trips/school-outdoors-960.webp 960w, assets/recent-trips/school-outdoors-1600.webp 1600w"
+        sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, 28vw"
+        width="960" height="1280" loading="lazy" decoding="async"
+        alt="School students gathered outdoors around an adult.">
+      <span>School trip moments</span>
+    </button><button type="button" class="recent-trips-photo"
+      data-recent-photo data-full="assets/recent-trips/school-group-1600.webp" aria-label="View photo: School students seated together beneath an open-sided shelter.">
+      <img src="assets/recent-trips/school-group-960.webp"
+        srcset="assets/recent-trips/school-group-480.webp 480w, assets/recent-trips/school-group-960.webp 960w, assets/recent-trips/school-group-1600.webp 1600w"
+        sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, 28vw"
+        width="960" height="720" loading="lazy" decoding="async"
+        alt="School students seated together beneath an open-sided shelter.">
+      <span>Together on a school trip</span>
+    </button><button type="button" class="recent-trips-photo"
+      data-recent-photo data-full="assets/recent-trips/school-equipment-1600.webp" aria-label="View photo: School students gathered around equipment with adults under a shelter.">
+      <img src="assets/recent-trips/school-equipment-960.webp"
+        srcset="assets/recent-trips/school-equipment-480.webp 480w, assets/recent-trips/school-equipment-960.webp 960w, assets/recent-trips/school-equipment-1600.webp 1600w"
+        sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, 28vw"
+        width="960" height="1280" loading="lazy" decoding="async"
+        alt="School students gathered around equipment with adults under a shelter.">
+      <span>A closer look together</span>
+    </button><button type="button" class="recent-trips-photo"
+      data-recent-photo data-full="assets/recent-trips/school-shelter-1600.webp" aria-label="View photo: School students standing in a row beneath a covered shelter.">
+      <img src="assets/recent-trips/school-shelter-960.webp"
+        srcset="assets/recent-trips/school-shelter-480.webp 480w, assets/recent-trips/school-shelter-960.webp 960w, assets/recent-trips/school-shelter-1600.webp 1600w"
+        sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, 28vw"
+        width="960" height="1280" loading="lazy" decoding="async"
+        alt="School students standing in a row beneath a covered shelter.">
+      <span>Moments beyond the classroom</span>
+    </button>
+          </div>
+          <div class="recent-trips-cta">
+            <p>Where will your next learning journey take you?</p>
+            <a class="btn-primary" href="#contact">Plan a Similar Trip</a>
           </div>
         </div>
       </section>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ImageGallery", "@id": "https://www.edutripindia.com/#recent-trips", "url": "https://www.edutripindia.com/#recent-trips", "name": "Educational Trips & Exposure Visits", "description": "Edutrip India brings educational experiences to everyone across India, including students, teachers, principals and lifelong learners. From educational trips and exposure visits to educational content delivery and logistics, we help plan and coordinate learning journeys nationwide. Explore photographs from our completed trips and institutional visits.", "about": ["School educational trips", "District exposure visits"], "hasPart": [{"@type": "ImageObject", "contentUrl": "https://www.edutripindia.com/assets/recent-trips/periyar-group-1600.webp", "caption": "A moment from the journeys", "description": "Delegates gathered outside Periyar Science and Technology Centre."}, {"@type": "ImageObject", "contentUrl": "https://www.edutripindia.com/assets/recent-trips/lecture-room-1600.webp", "caption": "Inside the lecture room", "description": "Delegates seated facing a speaker and presentation screens in a lecture room."}, {"@type": "ImageObject", "contentUrl": "https://www.edutripindia.com/assets/recent-trips/laboratory-1600.webp", "caption": "A look inside the laboratory", "description": "Delegates standing beside laboratory equipment in an indoor facility."}, {"@type": "ImageObject", "contentUrl": "https://www.edutripindia.com/assets/recent-trips/science-centre-1600.webp", "caption": "IISc Bangalore", "description": "Delegates gathered beside a science centre sign on the IISc Bangalore visit."}, {"@type": "ImageObject", "contentUrl": "https://www.edutripindia.com/assets/recent-trips/campus-group-1600.webp", "caption": "Moments on campus", "description": "Delegates gathered outside a campus laboratory building beneath trees."}, {"@type": "ImageObject", "contentUrl": "https://www.edutripindia.com/assets/recent-trips/rie-mysuru-1600.webp", "caption": "At RIE Mysuru", "description": "Delegates standing beneath the Regional Institute of Education, NCERT, Mysuru entrance sign."}, {"@type": "ImageObject", "contentUrl": "https://www.edutripindia.com/assets/recent-trips/taraka-kendra-1600.webp", "caption": "A group photograph from the visit", "description": "Delegates gathered outside the entrance marked Taraka Kendra."}, {"@type": "ImageObject", "contentUrl": "https://www.edutripindia.com/assets/recent-trips/school-outdoors-1600.webp", "caption": "School trip moments", "description": "School students gathered outdoors around an adult."}, {"@type": "ImageObject", "contentUrl": "https://www.edutripindia.com/assets/recent-trips/school-group-1600.webp", "caption": "Together on a school trip", "description": "School students seated together beneath an open-sided shelter."}, {"@type": "ImageObject", "contentUrl": "https://www.edutripindia.com/assets/recent-trips/school-equipment-1600.webp", "caption": "A closer look together", "description": "School students gathered around equipment with adults under a shelter."}, {"@type": "ImageObject", "contentUrl": "https://www.edutripindia.com/assets/recent-trips/school-shelter-1600.webp", "caption": "Moments beyond the classroom", "description": "School students standing in a row beneath a covered shelter."}]}</script>
+<!-- END RECENT EDUCATIONAL TRIPS -->
 
       <!-- Page 4: Plans -->
       <section id="plans" class="page" data-theme="coral">
@@ -1012,22 +1054,22 @@
     </div>
 
     <!-- Trip Gallery Lightbox -->
-    <div id="trip-lightbox" class="trip-lightbox" aria-hidden="true">
-      <button class="trip-lightbox-close" type="button" aria-label="Close photo viewer">&times;</button>
-      <button class="trip-lightbox-nav prev" type="button" aria-label="Previous photo">
-        <i class="fa-solid fa-chevron-left"></i>
-      </button>
-      <figure class="trip-lightbox-figure">
-        <img id="trip-lightbox-image" src="" alt="">
-        <figcaption>
-          <strong id="trip-lightbox-title"></strong>
-          <span id="trip-lightbox-caption"></span>
-        </figcaption>
+    <dialog id="recent-trips-viewer" class="recent-trips-dialog" aria-label="Recent educational trip photographs">
+      <div class="recent-trips-dialog-bar">
+        <p data-photo-position aria-live="polite"></p>
+        <button type="button" data-close autofocus aria-label="Close photo viewer">Close &times;</button>
+      </div>
+      <figure>
+        <img alt="">
+        <figcaption></figcaption>
       </figure>
-      <button class="trip-lightbox-nav next" type="button" aria-label="Next photo">
-        <i class="fa-solid fa-chevron-right"></i>
-      </button>
-    </div>
+      <div class="recent-trips-dialog-controls">
+        <button type="button" data-previous aria-label="Previous photograph">&larr; Previous</button>
+        <button type="button" data-next aria-label="Next photograph">Next &rarr;</button>
+      </div>
+    </dialog>
+
+
 
     <script>
       // ============================================
@@ -1366,154 +1408,6 @@
         });
 
         cards.forEach(card => observer.observe(card));
-      })();
-
-      // Trip gallery carousel
-      (function initTripGalleryCarousel() {
-        const track = document.getElementById('trip-carousel-track');
-        const dotsWrap = document.getElementById('trip-carousel-dots');
-        const prev = document.querySelector('.trip-carousel-nav.prev');
-        const next = document.querySelector('.trip-carousel-nav.next');
-        if (!track || !dotsWrap) return;
-
-        const slides = Array.from(track.querySelectorAll('.trip-card'));
-        if (!slides.length) return;
-
-        let activeIndex = 0;
-        let autoplayTimer = null;
-
-        const buildDots = () => {
-          dotsWrap.innerHTML = '';
-          slides.forEach((_, index) => {
-            const dot = document.createElement('button');
-            dot.type = 'button';
-            dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
-            dot.addEventListener('click', () => setActive(index));
-            dotsWrap.appendChild(dot);
-          });
-        };
-
-        const updateDots = () => {
-          Array.from(dotsWrap.children).forEach((dot, idx) => {
-            dot.classList.toggle('active', idx === activeIndex);
-          });
-        };
-
-        const updateTrackPosition = () => {
-          const viewport = track.parentElement;
-          const active = slides[activeIndex];
-          if (!viewport || !active) return;
-
-          const slideWidth = active.getBoundingClientRect().width;
-          const style = getComputedStyle(track);
-          const gap = parseFloat(style.columnGap || style.gap || '16') || 16;
-          const target = (activeIndex * (slideWidth + gap)) - ((viewport.clientWidth - slideWidth) / 2);
-          const max = Math.max(0, track.scrollWidth - viewport.clientWidth);
-          const safe = Math.max(0, Math.min(max, target));
-          track.style.transform = `translate3d(${-safe}px, 0, 0)`;
-        };
-
-        const setActive = (index) => {
-          activeIndex = (index + slides.length) % slides.length;
-          slides.forEach((slide, idx) => {
-            slide.classList.toggle('is-active', idx === activeIndex);
-          });
-          updateDots();
-          updateTrackPosition();
-        };
-
-        const startAutoplay = () => {
-          stopAutoplay();
-          autoplayTimer = setInterval(() => setActive(activeIndex + 1), 4200);
-        };
-
-        const stopAutoplay = () => {
-          if (!autoplayTimer) return;
-          clearInterval(autoplayTimer);
-          autoplayTimer = null;
-        };
-
-        buildDots();
-        setActive(0);
-        startAutoplay();
-
-        prev?.addEventListener('click', () => {
-          setActive(activeIndex - 1);
-          startAutoplay();
-        });
-        next?.addEventListener('click', () => {
-          setActive(activeIndex + 1);
-          startAutoplay();
-        });
-
-        track.addEventListener('mouseenter', stopAutoplay);
-        track.addEventListener('mouseleave', startAutoplay);
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) stopAutoplay();
-          else startAutoplay();
-        });
-        window.addEventListener('resize', () => setActive(activeIndex));
-      })();
-
-      // Trip gallery lightbox
-      (function initTripGalleryLightbox() {
-        const items = Array.from(document.querySelectorAll('.gallery-item'));
-        const lightbox = document.getElementById('trip-lightbox');
-        const image = document.getElementById('trip-lightbox-image');
-        const title = document.getElementById('trip-lightbox-title');
-        const caption = document.getElementById('trip-lightbox-caption');
-        const closeBtn = document.querySelector('.trip-lightbox-close');
-        const prevBtn = document.querySelector('.trip-lightbox-nav.prev');
-        const nextBtn = document.querySelector('.trip-lightbox-nav.next');
-        if (!items.length || !lightbox || !image || !title || !caption) return;
-
-        let activeIndex = 0;
-
-        const render = (index) => {
-          const item = items[index];
-          image.src = item.dataset.src;
-          image.alt = item.querySelector('img')?.alt || 'Trip photo';
-          title.textContent = item.dataset.title || 'Educational Trip';
-          caption.textContent = item.dataset.caption || '';
-        };
-
-        const open = (index) => {
-          activeIndex = index;
-          render(activeIndex);
-          lightbox.classList.add('show');
-          lightbox.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
-        };
-
-        const close = () => {
-          lightbox.classList.remove('show');
-          lightbox.setAttribute('aria-hidden', 'true');
-          document.body.style.overflow = '';
-        };
-
-        const go = (direction) => {
-          activeIndex = (activeIndex + direction + items.length) % items.length;
-          render(activeIndex);
-        };
-
-        items.forEach((item, index) => {
-          item.addEventListener('click', () => open(index));
-        });
-
-        closeBtn?.addEventListener('click', close);
-        prevBtn?.addEventListener('click', () => go(-1));
-        nextBtn?.addEventListener('click', () => go(1));
-
-        lightbox.addEventListener('click', (e) => {
-          if (e.target === lightbox) close();
-        });
-
-        document.addEventListener('keydown', (e) => {
-          if (!lightbox.classList.contains('show')) return;
-          if (e.key === 'Escape') close();
-          if (e.key === 'ArrowLeft') go(-1);
-          if (e.key === 'ArrowRight') go(1);
-        });
       })();
 
       // Scroll Animations (IntersectionObserver)
